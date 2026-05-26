@@ -1,0 +1,27 @@
+{
+  "author": "JJ.YUAN",
+  "description": "A lightweight Unity view controller for opening, closing, and switching UI views.",
+  "displayName": "GeneralView",
+  "keywords": [
+    "unity",
+    "ui",
+    "view",
+    "controller"
+  ],
+  "license": "Unlicense",
+  "name": "com.general.view",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ManChunYan/unity-general-view.git"
+  },
+  "samples": [
+    {
+      "displayName": "General View Demo",
+      "description": "Basic open, close, and view switching sample.",
+      "path": "Samples~/GeneralViewDemo"
+    }
+  ],
+  "unity": "2023.2",
+  "unityRelease": "0f1",
+  "version": "1.0.0-preview.1"
+}

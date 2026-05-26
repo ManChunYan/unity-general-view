@@ -1,0 +1,16 @@
+{
+    "name": "com.general.view.Test",
+    "rootNamespace": "",
+    "references": [
+        "com.general.view"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
