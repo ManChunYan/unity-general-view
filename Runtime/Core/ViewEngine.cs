@@ -16,7 +16,9 @@ namespace general.view
 
         private List<CoroutineTask> ViewEngineCoroutines;
 
-        private float ViewIEnumeratorTimeLimit = 10f;
+        public const float DefaultViewIEnumeratorTimeLimit = 10f;
+
+        public float ViewIEnumeratorTimeLimit { get; set; } = DefaultViewIEnumeratorTimeLimit;
 
         public void AddView(ViewBase _viewbase, IViewData _viewData)
         {
@@ -89,7 +91,7 @@ namespace general.view
 
         public void CloseView(ViewId _viewId)
         {
-            var view = getView(_viewId);
+            var view = GetView(_viewId);
             view?.CloseView();
         }
 
@@ -239,18 +241,13 @@ namespace general.view
 
             Debug.Log("ChangeViewTo " + _nextView.viewInstance.ViewId);
             _orginView.CloseView();
-            ViewBase nextView = getView(_nextView.viewInstance.ViewId);
+            ViewBase nextView = GetView(_nextView.viewInstance.ViewId);
             if(nextView == null)
             {
                 Debug.LogWarning(LogTag + "Cannot change view. View is not registered: " + _nextView.viewInstance.ViewId);
                 return;
             }
             nextView.OpenView(_data);
-        }
-
-        public ViewBase getView(ViewId _viewId)
-        {
-            return GetView(_viewId);
         }
 
         public ViewBase GetView(ViewId _viewId)

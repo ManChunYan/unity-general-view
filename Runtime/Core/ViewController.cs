@@ -25,6 +25,20 @@ namespace general.view
         [SerializeField]
         private List<ViewBase> viewBases;
 
+        [SerializeField, Min(0f)]
+        private float viewCoroutineTimeLimit = ViewEngine.DefaultViewIEnumeratorTimeLimit;
+
+        public float ViewCoroutineTimeLimit
+        {
+            get => viewCoroutineTimeLimit;
+            set
+            {
+                viewCoroutineTimeLimit = Mathf.Max(0f, value);
+                if (viewEngine != null)
+                    viewEngine.ViewIEnumeratorTimeLimit = viewCoroutineTimeLimit;
+            }
+        }
+
         public void SetAsset(ViewAssets _assets)
         {
             if (_assets == null)
@@ -282,6 +296,7 @@ namespace general.view
         {
             viewEngine = new ViewEngine();
             viewEngine.SystemBegin(this);
+            viewEngine.ViewIEnumeratorTimeLimit = viewCoroutineTimeLimit;
             viewBases = new List<ViewBase>();
             DontDestroyOnLoad(gameObject);
         }
