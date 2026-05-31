@@ -8,7 +8,7 @@
     "view",
     "controller"
   ],
-  "license": "Unlicense",
+  "license": "MIT",
   "name": "com.general.view",
   "repository": {
     "type": "git",
